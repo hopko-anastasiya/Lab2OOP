@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Materials type="Educational" department="CS">
+	<Material title="C# Programming Guide" type="Book" version="1.0" published="true">
+		<Author name="Ivanenko I.I." faculty="FIT" department="Software Engineering"/>
+		<Details pages="500" creationDate="2024-01-15"/>
+	</Material>
+	<Material title="MAUI Development Basics" type="Article" version="2.1">
+		<Author name="Petrenko P.P." faculty="FIT" department="Applied Mathematics"/>
+		<Details pages="50" creationDate="2024-03-20"/>
+	</Material>
+	<Material title="Data Structures Lab" type="Manual">
+		<Author name="Sydorenko S.S." faculty="FIST" department="Computer Science"/>
+		<Details pages="120" creationDate="2023-11-01"/>
+	</Material>
+</Materials>
+

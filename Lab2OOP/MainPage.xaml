@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Lab2OOP"
+             x:Class="Lab2OOP.MainPage">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel/>
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="20">
+
+            <Label Text="Файли" Style="{StaticResource Headline}" />
+            <Button Text="Оберіть XML Файл" Command="{Binding SelectXmlFileCommand}" />
+            <Label Text="{Binding XmlFilePath, StringFormat='XML: {0}'}" />
+
+            <Button Text="Оберіть XSLT Файл" Command="{Binding SelectXslFileCommand}" />
+            <Label Text="{Binding XslFilePath, StringFormat='XSLT: {0}'}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Трансформація в HTML" Command="{Binding TransformToHtmlCommand}" />
+                <Button Text="Clear" Command="{Binding ClearCommand}" BackgroundColor="Orange" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <Label Text="Параметри Аналізу" Style="{StaticResource Headline}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Picker Title="Оберіть Атрибут" 
+                    ItemsSource="{Binding AvailableAttributes}" 
+                    SelectedItem="{Binding SelectedAttributeName}" 
+                    WidthRequest="150"/>
+
+                <Picker Title="Оберіть Значення" 
+                    ItemsSource="{Binding AvailableAttributeValues}" 
+                    SelectedItem="{Binding SelectedAttributeValue}" 
+                    WidthRequest="150"/>
+            </HorizontalStackLayout>
+
+            <Entry Placeholder="Ключове слово для пошуку" Text="{Binding Keyword}" />
+
+            <Label Text="Метод Аналізу (Шаблон 'Стратегія')" Style="{StaticResource Headline}" />
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="SAX API" Command="{Binding AnalyzeXmlCommand}" CommandParameter="SAX" />
+                <Button Text="DOM API" Command="{Binding AnalyzeXmlCommand}" CommandParameter="DOM" />
+                <Button Text="LINQ to XML" Command="{Binding AnalyzeXmlCommand}" CommandParameter="LINQ" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <Label Text="Результат Виводу" Style="{StaticResource Headline}" />
+            <Editor Text="{Binding OutputText}" HeightRequest="300" IsReadOnly="True" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
